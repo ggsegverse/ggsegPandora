@@ -13,3 +13,5 @@ data-raw/**/*.mgz
 *.mgz
 *.mat
 cache_manifest.rds
+data-raw/pandora_*/
+data-raw/*_final.rds
