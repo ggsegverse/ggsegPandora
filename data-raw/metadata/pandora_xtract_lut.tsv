@@ -1,0 +1,43 @@
+id	label	display	hemi	R	G	B
+1	ac	Anterior Commissure	midline	179	68	97
+2	lh_af	Arcuate Fasciculus	left	230	129	122
+3	rh_af	Arcuate Fasciculus	right	230	129	122
+4	lh_ar	Acoustic Radiation	left	255	183	142
+5	rh_ar	Acoustic Radiation	right	255	183	142
+6	lh_atr	Anterior Thalamic Radiation	left	153	94	0
+7	rh_atr	Anterior Thalamic Radiation	right	153	94	0
+8	lh_cbd	Cingulum Bundle Dorsal	left	193	153	16
+9	rh_cbd	Cingulum Bundle Dorsal	right	193	153	16
+10	lh_cbp	Cingulum Bundle Parahippocampal	left	221	206	85
+11	rh_cbp	Cingulum Bundle Parahippocampal	right	221	206	85
+12	lh_cbt	Cingulum Bundle Temporal	left	100	115	0
+13	rh_cbt	Cingulum Bundle Temporal	right	100	115	0
+14	lh_cst	Corticospinal Tract	left	123	173	36
+15	rh_cst	Corticospinal Tract	right	123	173	36
+16	lh_fa	Frontal Aslant	left	135	225	125
+17	rh_fa	Frontal Aslant	right	135	225	125
+18	fma	Forceps Major	midline	0	129	43
+19	fmi	Forceps Minor	midline	0	184	130
+20	lh_fx	Fornix	left	0	232	201
+21	rh_fx	Fornix	right	0	232	201
+22	lh_ifo	Inferior Fronto-occipital Fasciculus	left	0	132	126
+23	rh_ifo	Inferior Fronto-occipital Fasciculus	right	0	132	126
+24	lh_ilf	Inferior Longitudinal Fasciculus	left	0	181	198
+25	rh_ilf	Inferior Longitudinal Fasciculus	right	0	181	198
+26	mcp	Middle Cerebellar Peduncle	midline	27	222	255
+27	lh_mdlf	Medio-Dorsal Longitudinal Fasciculus	left	0	119	177
+28	rh_mdlf	Medio-Dorsal Longitudinal Fasciculus	right	0	119	177
+29	lh_or	Optic Radiation	left	105	160	236
+30	rh_or	Optic Radiation	right	105	160	236
+31	lh_slf1	Superior Longitudinal Fasciculus 1	left	196	195	255
+32	rh_slf1	Superior Longitudinal Fasciculus 1	right	196	195	255
+33	lh_slf2	Superior Longitudinal Fasciculus 2	left	132	82	185
+34	rh_slf2	Superior Longitudinal Fasciculus 2	right	132	82	185
+35	lh_slf3	Superior Longitudinal Fasciculus 3	left	206	128	226
+36	rh_slf3	Superior Longitudinal Fasciculus 3	right	206	128	226
+37	lh_str	Superior Thalamic Radiation	left	255	170	255
+38	rh_str	Superior Thalamic Radiation	right	255	170	255
+39	lh_uf	Uncinate Fasciculus	left	179	57	143
+40	rh_uf	Uncinate Fasciculus	right	179	57	143
+41	lh_vof	Vertical Occipital Fasciculus	left	237	119	173
+42	rh_vof	Vertical Occipital Fasciculus	right	237	119	173

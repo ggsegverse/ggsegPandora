@@ -1,0 +1,73 @@
+id	label	display	hemi	R	G	B
+1	lh_af	Arcuate fascicle	left	179	68	97
+2	rh_af	Arcuate fascicle	right	179	68	97
+3	lh_atr	Anterior Thalamic Radiation	left	233	126	134
+4	rh_atr	Anterior Thalamic Radiation	right	233	126	134
+5	ca	Commissure Anterior	midline	255	177	165
+6	cc_1	Rostrum	midline	167	83	41
+7	cc_2	Genu	midline	218	139	85
+8	cc_3	Rostral body (Premotor)	midline	255	189	122
+9	cc_4	Anterior midbody (Primary Motor)	midline	148	97	0
+10	cc_5	Posterior midbody (Primary Somatosensory)	midline	194	152	21
+11	cc_6	Isthmus	midline	232	202	89
+12	cc_7	Splenium	midline	121	109	0
+13	cc	Corpus Callosum - all	midline	161	164	0
+14	lh_cg	Cingulum	left	193	214	89
+15	rh_cg	Cingulum	right	193	214	89
+16	lh_cst	Corticospinal tract	left	80	119	0
+17	rh_cst	Corticospinal tract	right	80	119	0
+18	lh_fpt	Fronto-pontine tract	left	113	174	48
+19	rh_fpt	Fronto-pontine tract	right	113	174	48
+20	lh_fx	Fornix	left	141	224	122
+21	rh_fx	Fornix	right	141	224	122
+22	lh_icp	Inferior cerebellar peduncle	left	0	127	0
+23	rh_icp	Inferior cerebellar peduncle	right	0	127	0
+24	lh_ifo	Inferior occipito-frontal fascicle	left	0	181	102
+25	rh_ifo	Inferior occipito-frontal fascicle	right	0	181	102
+26	lh_ilf	Inferior longitudinal fascicle	left	61	230	164
+27	rh_ilf	Inferior longitudinal fascicle	right	61	230	164
+28	mcp	Middle cerebellar peduncle	midline	0	131	80
+29	lh_mlf	Middle longitudinal fascicle	left	0	185	146
+30	rh_mlf	Middle longitudinal fascicle	right	0	185	146
+31	lh_or	Optic radiation	left	0	232	206
+32	rh_or	Optic radiation	right	0	232	206
+33	lh_popt	Parieto-occipital pontine	left	0	133	121
+34	rh_popt	Parieto-occipital pontine	right	0	133	121
+35	lh_scp	Superior cerebellar peduncle	left	0	183	185
+36	rh_scp	Superior cerebellar peduncle	right	0	183	185
+37	lh_slf_iii	Superior longitudinal fascicle III	left	0	228	243
+38	rh_slf_iii	Superior longitudinal fascicle III	right	0	228	243
+39	lh_slf_ii	Superior longitudinal fascicle II	left	0	128	155
+40	rh_slf_ii	Superior longitudinal fascicle II	right	0	128	155
+41	lh_slf_i	Superior longitudinal fascicle I	left	0	176	215
+42	rh_slf_i	Superior longitudinal fascicle I	right	0	176	215
+43	lh_st_fo	Striato-fronto-orbital	left	83	218	255
+44	rh_st_fo	Striato-fronto-orbital	right	83	218	255
+45	lh_st_occ	Striato-occipital	left	0	117	178
+46	rh_st_occ	Striato-occipital	right	0	117	178
+47	lh_st_par	Striato-parietal	left	89	162	234
+48	rh_st_par	Striato-parietal	right	89	162	234
+49	lh_st_postc	Striato-postcentral	left	168	203	255
+50	rh_st_postc	Striato-postcentral	right	168	203	255
+51	lh_st_prec	Striato-precentral	left	89	98	188
+52	rh_st_prec	Striato-precentral	right	89	98	188
+53	lh_st_pref	Striato-prefrontal	left	163	144	238
+54	rh_st_pref	Striato-prefrontal	right	163	144	238
+55	lh_st_prem	Striato-premotor	left	226	186	255
+56	rh_st_prem	Striato-premotor	right	226	186	255
+57	lh_str	Superior Thalamic Radiation	left	146	76	181
+58	rh_str	Superior Thalamic Radiation	right	146	76	181
+59	lh_t_occ	Thalamo-occipital	left	207	127	226
+60	rh_t_occ	Thalamo-occipital	right	207	127	226
+61	lh_t_par	Thalamo-parietal	left	255	172	255
+62	rh_t_par	Thalamo-parietal	right	255	172	255
+63	lh_t_postc	Thalamo-postcentral	left	173	59	158
+64	rh_t_postc	Thalamo-postcentral	right	173	59	158
+65	lh_t_prec	Thalamo-precentral	left	231	118	199
+66	rh_t_prec	Thalamo-precentral	right	231	118	199
+67	lh_t_pref	Thalamo-prefrontal	left	255	166	234
+68	rh_t_pref	Thalamo-prefrontal	right	255	166	234
+69	lh_t_prem	Thalamo-premotor	left	181	60	124
+70	rh_t_prem	Thalamo-premotor	right	181	60	124
+71	lh_uf	Uncinate fascicle	left	237	120	162
+72	rh_uf	Uncinate fascicle	right	237	120	162

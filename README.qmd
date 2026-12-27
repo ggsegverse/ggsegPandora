@@ -24,11 +24,24 @@ knitr::opts_chunk$set(
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 <!-- badges: end -->
 
-pandora Pandora white-matter tract atlases for the ggsegverse.
+White-matter bundle atlases from the [Pandora](https://github.com/MASILab/Pandora-WhiteMatterAtlas)
+collection for the ggsegverse, as tract atlases for
+[ggseg](https://ggseg.github.io/ggseg/) and [ggseg3d](https://ggseg.github.io/ggseg3d/).
+
+| Atlas | Function | Bundles |
+|-------|----------|---------|
+| Xtract | `pandora_xtract()` | 42 |
+| TractSeg | `pandora_tractseg()` | 71 (the `CC` aggregate is left out) |
 
 ## Atlas Citation
 
-> **TODO:** Add the original publication reference for this atlas here.
+> Hansen CB, Yang Q, Lyu I, et al. (2021). "Pandora: 4-D White Matter Bundle
+> Population-Based Atlases Derived from Diffusion MRI Fiber Tractography."
+> *Neuroinformatics*, 19, 447-460.
+> DOI: [10.1007/s12021-020-09497-1](https://doi.org/10.1007/s12021-020-09497-1)
+
+The Pandora atlases are distributed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 If you use this atlas in your work, please cite both the original atlas publication
 and the ggseg package:
@@ -64,11 +77,19 @@ pak::pak("ggsegverse/ggsegPandora")
 ## Usage
 
 ```{r}
-#| label: plot-2d
+#| label: plot-xtract
 library(ggsegPandora)
+library(ggseg.formats)
 
-plot(pandora())
+plot(pandora_xtract())
 ```
+
+```{r}
+#| label: plot-tractseg
+plot(pandora_tractseg())
+```
+
+Both atlases also carry 3D geometry, for `ggseg3d::ggseg3d()`.
 
 ## Code of Conduct
 

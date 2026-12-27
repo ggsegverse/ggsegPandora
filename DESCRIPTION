@@ -4,11 +4,13 @@ Version: 0.0.0.9000
 Authors@R:
     person(given = "Athanasia M.",
            family = "Mowinckel",
+           email = "a.m.mowinckel@psykologi.uio.no",
            role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-5756-0223"))
-Description: White-matter tract atlases from the Pandora collection (Hansen and
-    colleagues, 2020) for the ggsegverse, as 'ggseg_atlas' objects for use
-    with 'ggseg' and 'ggseg3d'.
+Description: White-matter bundle atlases from the Pandora collection (Hansen
+    and colleagues, 2021, <doi:10.1007/s12021-020-09497-1>) for the
+    ggsegverse: the Xtract and TractSeg bundles as 'ggseg_atlas' tract
+    objects for use with 'ggseg' and 'ggseg3d'.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Depends:
@@ -30,7 +32,6 @@ Remotes:
 URL: https://github.com/ggsegverse/ggsegPandora
 BugReports: https://github.com/ggsegverse/ggsegPandora/issues
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.3
 Config/testthat/edition: 3
 Config/Needs/website: ggsegverse/ggseg.docs
 Config/Needs/lint:
@@ -39,3 +40,4 @@ Config/Needs/lint:
     progressr,
     ggsegverse/ggseg.extra
 Language: en-GB
+Config/roxygen2/version: 8.1.1
