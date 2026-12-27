@@ -17,10 +17,21 @@ collection for the ggsegverse, as tract atlases for
 [ggseg](https://ggseg.github.io/ggseg/) and
 [ggseg3d](https://ggseg.github.io/ggseg3d/).
 
-| Atlas    | Function             | Bundles                             |
-|----------|----------------------|-------------------------------------|
-| Xtract   | `pandora_xtract()`   | 42                                  |
+Each method comes as one whole atlas and as families of bundles with
+their own views, so the panels stay readable. Colours are the same in
+both.
+
+| Atlas | Function | Bundles |
+|----|----|----|
+| Xtract | `pandora_xtract()` | 42 |
+| Xtract association | `pandora_xtract_association()` | 20 |
+| Xtract projection | `pandora_xtract_projection()` | 10 |
+| Xtract limbic and commissural | `pandora_xtract_limbic()` | 12 |
 | TractSeg | `pandora_tractseg()` | 71 (the `CC` aggregate is left out) |
+| TractSeg association | `pandora_tractseg_association()` | 20 |
+| TractSeg thalamic projection | `pandora_tractseg_thalamic()` | 18 |
+| TractSeg striatal and pontine projection | `pandora_tractseg_striatal()` | 20 |
+| TractSeg commissural and cerebellar | `pandora_tractseg_commissural()` | 13 |
 
 ## Atlas Citation
 
@@ -79,7 +90,58 @@ plot(pandora_tractseg())
 <img src="man/figures/README-plot-tractseg-1.png"
 style="width:100.0%" />
 
-Both atlases also carry 3D geometry, for `ggseg3d::ggseg3d()`.
+The family atlases draw fewer bundles per panel:
+
+``` r
+plot(pandora_xtract_association())
+```
+
+<img src="man/figures/README-plot-xtract-families-1.png"
+style="width:100.0%" />
+
+``` r
+plot(pandora_xtract_projection())
+```
+
+<img src="man/figures/README-plot-xtract-families-2.png"
+style="width:100.0%" />
+
+``` r
+plot(pandora_xtract_limbic())
+```
+
+<img src="man/figures/README-plot-xtract-families-3.png"
+style="width:100.0%" />
+
+``` r
+plot(pandora_tractseg_association())
+```
+
+<img src="man/figures/README-plot-tractseg-families-1.png"
+style="width:100.0%" />
+
+``` r
+plot(pandora_tractseg_thalamic())
+```
+
+<img src="man/figures/README-plot-tractseg-families-2.png"
+style="width:100.0%" />
+
+``` r
+plot(pandora_tractseg_striatal())
+```
+
+<img src="man/figures/README-plot-tractseg-families-3.png"
+style="width:100.0%" />
+
+``` r
+plot(pandora_tractseg_commissural())
+```
+
+<img src="man/figures/README-plot-tractseg-families-4.png"
+style="width:100.0%" />
+
+All atlases also carry 3D geometry, for `ggseg3d::ggseg3d()`.
 
 ## Code of Conduct
 
