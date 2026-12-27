@@ -118,6 +118,40 @@ read_pandora_lut <- function(method) {
   lut
 }
 
+# Nine default views give nine tiny panels. Greedy cover seeded with the
+# busiest view of each orientation, then whichever adds most missing bundles.
+keep_covering_views <- function(atlas) {
+  polygons <- atlas_polygons(atlas)
+  views <- atlas_views(atlas)
+  drawn_in <- lapply(stats::setNames(views, views), function(v) {
+    unique(polygons$label[vapply(
+      polygons$geometry,
+      function(g) v %in% g$view,
+      logical(1)
+    )])
+  })
+  drawn_in <- lapply(drawn_in, intersect, atlas_labels(atlas))
+  cli::cli_alert_info(
+    "Bundles per view: {paste(names(drawn_in), lengths(drawn_in),
+     sep = '=', collapse = ', ')}"
+  )
+  orientation <- sub("_.*$", "", views)
+  keep <- vapply(
+    split(views, orientation),
+    function(v) v[which.max(lengths(drawn_in[v]))],
+    character(1)
+  )
+  missing <- setdiff(atlas_labels(atlas), unlist(drawn_in[keep]))
+  while (length(missing)) {
+    gain <- vapply(drawn_in, function(x) length(intersect(x, missing)), 1L)
+    best <- names(which.max(gain))
+    keep <- c(keep, best)
+    missing <- setdiff(missing, drawn_in[[best]])
+  }
+  cli::cli_alert_info("Keeping views: {.val {keep}}")
+  atlas_view_keep(atlas, keep)
+}
+
 build_pandora <- function(method, exclude_idx = NULL) {
   atlas_name <- paste0("pandora_", tolower(method))
   cli::cli_h1("Building {.val {atlas_name}}")
@@ -150,6 +184,7 @@ build_pandora <- function(method, exclude_idx = NULL) {
     left_join(lut[c("label", "display", "hemi")], by = "label") |>
     select(all_of(c("hemi", "region", "label", "display")))
   atlas <- set_atlas_core(atlas, core)
+  atlas <- keep_covering_views(atlas)
 
   # Same recipe as ggsegJHU: specks off, simplify, close the tubes, low-pass
   # the cortex ribbon, then keep each tract where it shows most.
