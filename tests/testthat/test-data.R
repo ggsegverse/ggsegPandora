@@ -58,6 +58,13 @@ for (nm in names(atlas_specs)) {
       expect_length(ggseg.formats::atlas_undrawn(atlas), 0L)
     })
 
+    it("draws nothing but its own bundles and the backdrop", {
+      expect_setequal(
+        unique(ggseg.formats::atlas_polygons(atlas)$label),
+        c(ggseg.formats::atlas_labels(atlas), "cortex")
+      )
+    })
+
     it("renders with ggseg", {
       skip_if_not_installed("ggseg")
       skip_if_not_installed("vdiffr")

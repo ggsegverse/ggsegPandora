@@ -9,4 +9,7 @@
   `pandora_xtract_limbic()`, `pandora_tractseg_association()`,
   `pandora_tractseg_thalamic()`, `pandora_tractseg_striatal()` and
   `pandora_tractseg_commissural()`.
+- Family atlases are rebuilt against ggseg.formats 0.0.4.9075, which stops
+  `atlas_region_keep()` leaving the other families' tracts behind as grey
+  context. Hence the raised floor.
 - Package scaffolded with `ggseg.extra::setup_atlas_repo()`.
