@@ -25,3 +25,4 @@ jobs:
       # ggseg.formats is on CRAN at the floor ggseg asks for.
       extra-repositories: https://ggsegverse.r-universe.dev
       readme-file: README.qmd
+    secrets: inherit
