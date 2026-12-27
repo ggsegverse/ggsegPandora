@@ -26,6 +26,10 @@ jobs:
       # r-universe or it fails before the check starts. Remove this once
       # ggseg.formats is on CRAN at the floor ggseg asks for.
       extra-repositories: https://ggsegverse.r-universe.dev
+      # The runner's shared R-library cache carries ggseg.extra (and sf, units)
+      # from the code-quality job's Config/Needs/lint, and downlit loads it when
+      # autolinking NEWS; without libudunits2 that load aborts the build.
+      install-spatial-deps: true
       # ggseg.docs supplies the shared pkgdown template, declared in
       # DESCRIPTION as Config/Needs/website.
       extra-packages: |
