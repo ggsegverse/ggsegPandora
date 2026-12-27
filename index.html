@@ -67,11 +67,12 @@
 <!-- badges: start -->
 
 <p>White-matter bundle atlases from the <a href="https://github.com/MASILab/Pandora-WhiteMatterAtlas" class="external-link">Pandora</a> collection for the ggsegverse, as tract atlases for <a href="https://ggseg.github.io/ggseg/" class="external-link">ggseg</a> and <a href="https://ggseg.github.io/ggseg3d/" class="external-link">ggseg3d</a>.</p>
+<p>Each method comes as one whole atlas and as families of bundles with their own views, so the panels stay readable. Colours are the same in both.</p>
 <table class="table">
 <colgroup>
-<col width="14%">
-<col width="31%">
-<col width="53%">
+<col width="33%">
+<col width="33%">
+<col width="33%">
 </colgroup>
 <thead><tr>
 <th>Atlas</th>
@@ -85,9 +86,44 @@
 <td>42</td>
 </tr>
 <tr>
+<td>Xtract association</td>
+<td><code><a href="reference/pandora_xtract_association.html">pandora_xtract_association()</a></code></td>
+<td>20</td>
+</tr>
+<tr>
+<td>Xtract projection</td>
+<td><code><a href="reference/pandora_xtract_projection.html">pandora_xtract_projection()</a></code></td>
+<td>10</td>
+</tr>
+<tr>
+<td>Xtract limbic and commissural</td>
+<td><code><a href="reference/pandora_xtract_limbic.html">pandora_xtract_limbic()</a></code></td>
+<td>12</td>
+</tr>
+<tr>
 <td>TractSeg</td>
 <td><code><a href="reference/pandora_tractseg.html">pandora_tractseg()</a></code></td>
 <td>71 (the <code>CC</code> aggregate is left out)</td>
+</tr>
+<tr>
+<td>TractSeg association</td>
+<td><code><a href="reference/pandora_tractseg_association.html">pandora_tractseg_association()</a></code></td>
+<td>20</td>
+</tr>
+<tr>
+<td>TractSeg thalamic projection</td>
+<td><code><a href="reference/pandora_tractseg_thalamic.html">pandora_tractseg_thalamic()</a></code></td>
+<td>18</td>
+</tr>
+<tr>
+<td>TractSeg striatal and pontine projection</td>
+<td><code><a href="reference/pandora_tractseg_striatal.html">pandora_tractseg_striatal()</a></code></td>
+<td>20</td>
+</tr>
+<tr>
+<td>TractSeg commissural and cerebellar</td>
+<td><code><a href="reference/pandora_tractseg_commissural.html">pandora_tractseg_commissural()</a></code></td>
+<td>13</td>
 </tr>
 </tbody>
 </table>
@@ -131,7 +167,29 @@
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="reference/pandora_tractseg.html">pandora_tractseg</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="reference/figures/README-plot-tractseg-1.png" style="width:100.0%"></p>
-<p>Both atlases also carry 3D geometry, for <code><a href="https://ggsegverse.github.io/ggseg3d/reference/ggseg3d.html" class="external-link">ggseg3d::ggseg3d()</a></code>.</p>
+<p>The family atlases draw fewer bundles per panel:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="reference/pandora_xtract_association.html">pandora_xtract_association</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-plot-xtract-families-1.png" style="width:100.0%"></p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="reference/pandora_xtract_projection.html">pandora_xtract_projection</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-plot-xtract-families-2.png" style="width:100.0%"></p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="reference/pandora_xtract_limbic.html">pandora_xtract_limbic</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-plot-xtract-families-3.png" style="width:100.0%"></p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="reference/pandora_tractseg_association.html">pandora_tractseg_association</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-plot-tractseg-families-1.png" style="width:100.0%"></p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="reference/pandora_tractseg_thalamic.html">pandora_tractseg_thalamic</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-plot-tractseg-families-2.png" style="width:100.0%"></p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="reference/pandora_tractseg_striatal.html">pandora_tractseg_striatal</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-plot-tractseg-families-3.png" style="width:100.0%"></p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="fu"><a href="reference/pandora_tractseg_commissural.html">pandora_tractseg_commissural</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-plot-tractseg-families-4.png" style="width:100.0%"></p>
+<p>All atlases also carry 3D geometry, for <code><a href="https://ggsegverse.github.io/ggseg3d/reference/ggseg3d.html" class="external-link">ggseg3d::ggseg3d()</a></code>.</p>
 </div>
 <div class="section level2">
 <h2 id="code-of-conduct">Code of Conduct<a class="anchor" aria-label="anchor" href="#code-of-conduct"></a>

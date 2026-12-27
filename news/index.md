@@ -17,5 +17,4 @@
   [`pandora_tractseg_striatal()`](https://ggsegverse.github.io/ggsegPandora/reference/pandora_tractseg_striatal.md)
   and
   [`pandora_tractseg_commissural()`](https://ggsegverse.github.io/ggsegPandora/reference/pandora_tractseg_commissural.md).
-- Package scaffolded with
-  [`ggseg.extra::setup_atlas_repo()`](https://ggsegverse.github.io/ggseg.extra/reference/setup_atlas_repo.html).
+- Package scaffolded with `ggseg.extra::setup_atlas_repo()`.
