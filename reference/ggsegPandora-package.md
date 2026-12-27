@@ -16,10 +16,10 @@ Useful links:
 
 ## Author
 
-**Maintainer**: Athanasia M. Mowinckel
+**Maintainer**: Athanasia M. Mowinckel <a.m.mowinckel@psykologi.uio.no>
 ([ORCID](https://orcid.org/0000-0002-5756-0223))
 
 Authors:
 
-- Athanasia M. Mowinckel
+- Athanasia M. Mowinckel <a.m.mowinckel@psykologi.uio.no>
   ([ORCID](https://orcid.org/0000-0002-5756-0223))
