@@ -12,12 +12,12 @@ Source:
 
 Mowinckel A (2026). *ggsegPandora: Pandora White-Matter Tract Atlases
 for the ggsegverse*. R package version 0.0.0.9000,
-<https://github.com/ggsegverse/ggsegPandora>.
+<https://ggsegverse.github.io/ggsegPandora/>.
 
     @Manual{,
       title = {ggsegPandora: Pandora White-Matter Tract Atlases for the ggsegverse},
       author = {Athanasia M. Mowinckel},
       year = {2026},
       note = {R package version 0.0.0.9000},
-      url = {https://github.com/ggsegverse/ggsegPandora},
+      url = {https://ggsegverse.github.io/ggsegPandora/},
     }
