@@ -13,6 +13,8 @@
 # label volume first.
 #
 # Run with: Rscript data-raw/make_pandora.R
+# Needs the 4D probability-stack build of create_tract_from_volume()
+# (ggseg.extra PR #527, branch feat/tract-from-prob-volume).
 
 suppressPackageStartupMessages({
   library(dplyr)
@@ -120,9 +122,11 @@ read_pandora_lut <- function(method) {
   lut
 }
 
-# Nine default views give nine tiny panels. Greedy cover seeded with the
-# busiest view of each orientation, then whichever adds most missing bundles.
-keep_covering_views <- function(atlas) {
+# Nine default views give nine tiny panels. Greedy cover: start from the view
+# drawing most bundles, add whichever adds most missing bundles, at least two
+# views in all. The whole-method atlases seed with the busiest view of each
+# orientation first.
+keep_covering_views <- function(atlas, seed_orientations = FALSE) {
   polygons <- atlas_polygons(atlas)
   views <- atlas_views(atlas)
   drawn_in <- lapply(stats::setNames(views, views), function(v) {
@@ -137,21 +141,51 @@ keep_covering_views <- function(atlas) {
     "Bundles per view: {paste(names(drawn_in), lengths(drawn_in),
      sep = '=', collapse = ', ')}"
   )
-  orientation <- sub("_.*$", "", views)
-  keep <- vapply(
-    split(views, orientation),
-    function(v) v[which.max(lengths(drawn_in[v]))],
-    character(1)
-  )
+  keep <- character()
+  if (seed_orientations) {
+    keep <- unname(vapply(
+      split(views, sub("_.*$", "", views)),
+      function(v) v[which.max(lengths(drawn_in[v]))],
+      character(1)
+    ))
+  }
   missing <- setdiff(atlas_labels(atlas), unlist(drawn_in[keep]))
-  while (length(missing)) {
+  while (length(missing) || length(keep) < 2L) {
     gain <- vapply(drawn_in, function(x) length(intersect(x, missing)), 1L)
+    gain <- gain * length(views) + lengths(drawn_in)
+    gain[keep] <- -1L
     best <- names(which.max(gain))
     keep <- c(keep, best)
     missing <- setdiff(missing, drawn_in[[best]])
   }
-  cli::cli_alert_info("Keeping views: {.val {keep}}")
+  if (length(keep) > 3L) {
+    cli::cli_abort("{length(keep)} views needed to cover all bundles.")
+  }
+  cli::cli_alert_info(
+    "Keeping views: {paste(keep, lengths(drawn_in[keep]),
+     sep = '=', collapse = ', ')}"
+  )
   atlas_view_keep(atlas, keep)
+}
+
+# Same recipe as ggsegJHU: specks off, simplify, close the tubes, low-pass
+# the cortex ribbon, then keep each tract where it shows most.
+polish_pandora <- function(atlas, atlas_name, seed_orientations = FALSE) {
+  cli::cli_h2("Finishing {.val {atlas_name}}")
+  atlas <- keep_covering_views(atlas, seed_orientations) |>
+    atlas_prune_small(min_area = 20, scope = "piece", exclude = context()) |>
+    atlas_simplify(keep = 0.4, pattern = context()) |>
+    atlas_simplify(keep = 0.2, exclude = context()) |>
+    atlas_smooth(smoothness = 0.8, method = "close", exclude = context()) |>
+    atlas_smooth(smoothness = 0.6, method = "ksmooth", pattern = context()) |>
+    atlas_prune_weak(threshold = 0.3)
+  cli::cli_alert_success(
+    "{atlas_name}: {length(atlas_labels(atlas))} bundles,
+     {nrow(atlas_centerlines(atlas))} centerlines,
+     undrawn: {length(atlas_undrawn(atlas))}"
+  )
+  saveRDS(atlas, file.path(data_raw, paste0(atlas_name, "_final.rds")))
+  atlas
 }
 
 build_pandora <- function(method, exclude_idx = NULL) {
@@ -186,44 +220,71 @@ build_pandora <- function(method, exclude_idx = NULL) {
     left_join(lut[c("label", "display", "hemi")], by = "label") |>
     select(all_of(c("hemi", "region", "label", "display")))
   atlas <- set_atlas_core(atlas, core)
-  atlas <- keep_covering_views(atlas)
-
-  # Same recipe as ggsegJHU: specks off, simplify, close the tubes, low-pass
-  # the cortex ribbon, then keep each tract where it shows most.
-  atlas <- atlas |>
-    atlas_prune_small(min_area = 20, scope = "piece", exclude = context()) |>
-    atlas_simplify(keep = 0.4, pattern = context()) |>
-    atlas_simplify(keep = 0.2, exclude = context()) |>
-    atlas_smooth(smoothness = 0.8, method = "close", exclude = context()) |>
-    atlas_smooth(smoothness = 0.6, method = "ksmooth", pattern = context()) |>
-    atlas_prune_weak(threshold = 0.3)
 
   expected <- lut$label[!lut$id %in% exclude_idx]
   missing <- setdiff(expected, atlas_labels(atlas))
-  cli::cli_alert_success(
-    "{atlas_name}: {length(atlas_labels(atlas))} of {length(expected)} bundles,
-     {nrow(atlas_centerlines(atlas))} centerlines,
-     undrawn: {length(atlas_undrawn(atlas))}"
-  )
   if (length(missing)) {
     cli::cli_warn("Bundles without a centerline: {.val {missing}}")
   }
-  print(atlas)
-  saveRDS(atlas, file.path(data_raw, paste0(atlas_name, "_final.rds")))
   atlas
 }
 
-pandora_xtract <- build_pandora("Xtract")
-# TractSeg's `CC` is the whole corpus callosum, already covered by CC_1..CC_7.
-pandora_tractseg <- build_pandora("TractSeg", exclude_idx = 13L)
+# Each bundle belongs to exactly one family; the families partition the method.
+split_families <- function(atlas, patterns) {
+  families <- lapply(
+    patterns,
+    atlas_region_keep,
+    atlas = atlas,
+    match_on = "label"
+  )
+  members <- unlist(lapply(families, atlas_labels), use.names = FALSE)
+  stopifnot(
+    !anyDuplicated(members),
+    setequal(members, atlas_labels(atlas))
+  )
+  families
+}
 
-.pandora_xtract <- pandora_xtract
-.pandora_tractseg <- pandora_tractseg
-usethis::use_data(
-  .pandora_xtract,
-  .pandora_tractseg,
-  internal = TRUE,
-  overwrite = TRUE,
-  compress = "xz"
+families <- list(
+  xtract = list(
+    association = "^(lh|rh)_(af|ifo|ilf|mdlf|slf[123]|uf|vof|fa)$",
+    projection = "^(lh|rh)_(ar|atr|cst|or|str)$",
+    limbic = "^(ac|fma|fmi|mcp|(lh|rh)_(cb[dpt]|fx))$"
+  ),
+  tractseg = list(
+    association = "^(lh|rh)_(af|cg|fx|ifo|ilf|mlf|slf_i|slf_ii|slf_iii|uf)$",
+    thalamic = "^(lh|rh)_(atr|str|or|t_[a-z]+)$",
+    striatal = "^(lh|rh)_(cst|fpt|popt|st_[a-z]+)$",
+    commissural = "^(ca|cc_[1-7]|mcp|(lh|rh)_(icp|scp))$"
+  )
+)
+
+# TractSeg's `CC` is the whole corpus callosum, already covered by CC_1..CC_7.
+exclude <- list(xtract = NULL, tractseg = 13L)
+
+atlases <- list()
+for (method in c("Xtract", "TractSeg")) {
+  key <- tolower(method)
+  raw <- build_pandora(method, exclude_idx = exclude[[key]])
+  name <- paste0("pandora_", key)
+  atlases[[name]] <- polish_pandora(raw, name, seed_orientations = TRUE)
+  parts <- split_families(raw, families[[key]])
+  for (family in names(parts)) {
+    family_name <- paste(name, family, sep = "_")
+    atlases[[family_name]] <- polish_pandora(parts[[family]], family_name)
+  }
+}
+
+for (name in names(atlases)) {
+  assign(paste0(".", name), atlases[[name]])
+}
+do.call(
+  usethis::use_data,
+  c(
+    lapply(paste0(".", names(atlases)), as.name),
+    internal = TRUE,
+    overwrite = TRUE,
+    compress = "xz"
+  )
 )
 # nolint end

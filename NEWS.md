@@ -4,4 +4,9 @@
   a tract atlas.
 - `pandora_tractseg()`: 71 of the 72 TractSeg bundles. The `CC` whole-callosum
   aggregate is left out, since `cc_1` to `cc_7` already cover it.
+- Family atlases with their own views, same colours as the whole method:
+  `pandora_xtract_association()`, `pandora_xtract_projection()`,
+  `pandora_xtract_limbic()`, `pandora_tractseg_association()`,
+  `pandora_tractseg_thalamic()`, `pandora_tractseg_striatal()` and
+  `pandora_tractseg_commissural()`.
 - Package scaffolded with `ggseg.extra::setup_atlas_repo()`.

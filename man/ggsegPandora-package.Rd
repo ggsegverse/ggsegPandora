@@ -6,6 +6,8 @@
 \alias{ggsegPandora-package}
 \title{ggsegPandora: Pandora White-Matter Tract Atlases for the ggsegverse}
 \description{
+\if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
+
 White-matter bundle atlases from the Pandora collection (Hansen and colleagues, 2021, \doi{10.1007/s12021-020-09497-1}) for the ggsegverse: the Xtract and TractSeg bundles as 'ggseg_atlas' tract objects for use with 'ggseg' and 'ggseg3d'.
 }
 \seealso{
@@ -17,11 +19,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Athanasia M. Mowinckel (\href{https://orcid.org/0000-0002-5756-0223}{ORCID})
+\strong{Maintainer}: Athanasia M. Mowinckel \email{a.m.mowinckel@psykologi.uio.no} (\href{https://orcid.org/0000-0002-5756-0223}{ORCID})
 
 Authors:
 \itemize{
-  \item Athanasia M. Mowinckel (\href{https://orcid.org/0000-0002-5756-0223}{ORCID})
+  \item Athanasia M. Mowinckel \email{a.m.mowinckel@psykologi.uio.no} (\href{https://orcid.org/0000-0002-5756-0223}{ORCID})
 }
 
 }

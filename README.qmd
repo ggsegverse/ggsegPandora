@@ -28,10 +28,20 @@ White-matter bundle atlases from the [Pandora](https://github.com/MASILab/Pandor
 collection for the ggsegverse, as tract atlases for
 [ggseg](https://ggseg.github.io/ggseg/) and [ggseg3d](https://ggseg.github.io/ggseg3d/).
 
+Each method comes as one whole atlas and as families of bundles with their
+own views, so the panels stay readable. Colours are the same in both.
+
 | Atlas | Function | Bundles |
 |-------|----------|---------|
 | Xtract | `pandora_xtract()` | 42 |
+| Xtract association | `pandora_xtract_association()` | 20 |
+| Xtract projection | `pandora_xtract_projection()` | 10 |
+| Xtract limbic and commissural | `pandora_xtract_limbic()` | 12 |
 | TractSeg | `pandora_tractseg()` | 71 (the `CC` aggregate is left out) |
+| TractSeg association | `pandora_tractseg_association()` | 20 |
+| TractSeg thalamic projection | `pandora_tractseg_thalamic()` | 18 |
+| TractSeg striatal and pontine projection | `pandora_tractseg_striatal()` | 20 |
+| TractSeg commissural and cerebellar | `pandora_tractseg_commissural()` | 13 |
 
 ## Atlas Citation
 
@@ -89,7 +99,24 @@ plot(pandora_xtract())
 plot(pandora_tractseg())
 ```
 
-Both atlases also carry 3D geometry, for `ggseg3d::ggseg3d()`.
+The family atlases draw fewer bundles per panel:
+
+```{r}
+#| label: plot-xtract-families
+plot(pandora_xtract_association())
+plot(pandora_xtract_projection())
+plot(pandora_xtract_limbic())
+```
+
+```{r}
+#| label: plot-tractseg-families
+plot(pandora_tractseg_association())
+plot(pandora_tractseg_thalamic())
+plot(pandora_tractseg_striatal())
+plot(pandora_tractseg_commissural())
+```
+
+All atlases also carry 3D geometry, for `ggseg3d::ggseg3d()`.
 
 ## Code of Conduct
 

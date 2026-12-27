@@ -1,6 +1,19 @@
 atlas_specs <- list(
   pandora_xtract = list(fun = pandora_xtract, n = 42L),
-  pandora_tractseg = list(fun = pandora_tractseg, n = 71L)
+  pandora_xtract_association = list(fun = pandora_xtract_association, n = 20L),
+  pandora_xtract_projection = list(fun = pandora_xtract_projection, n = 10L),
+  pandora_xtract_limbic = list(fun = pandora_xtract_limbic, n = 12L),
+  pandora_tractseg = list(fun = pandora_tractseg, n = 71L),
+  pandora_tractseg_association = list(
+    fun = pandora_tractseg_association,
+    n = 20L
+  ),
+  pandora_tractseg_thalamic = list(fun = pandora_tractseg_thalamic, n = 18L),
+  pandora_tractseg_striatal = list(fun = pandora_tractseg_striatal, n = 20L),
+  pandora_tractseg_commissural = list(
+    fun = pandora_tractseg_commissural,
+    n = 13L
+  )
 )
 
 for (nm in names(atlas_specs)) {
@@ -58,6 +71,41 @@ for (nm in names(atlas_specs)) {
       skip_if_not_installed("ggseg3d")
       p <- ggseg3d::ggseg3d(atlas = atlas)
       expect_s3_class(p, c("plotly", "htmlwidget"))
+    })
+  })
+}
+
+families <- list(
+  pandora_xtract = list(
+    pandora_xtract_association,
+    pandora_xtract_projection,
+    pandora_xtract_limbic
+  ),
+  pandora_tractseg = list(
+    pandora_tractseg_association,
+    pandora_tractseg_thalamic,
+    pandora_tractseg_striatal,
+    pandora_tractseg_commissural
+  )
+)
+
+for (nm in names(families)) {
+  whole <- atlas_specs[[nm]]$fun()
+  parts <- lapply(families[[nm]], function(f) f())
+
+  describe(paste(nm, "families"), {
+    it("partition the whole-method bundles", {
+      members <- unlist(lapply(parts, ggseg.formats::atlas_labels))
+      expect_identical(anyDuplicated(members), 0L)
+      expect_setequal(members, ggseg.formats::atlas_labels(whole))
+    })
+
+    it("keep the whole-method colours", {
+      palette <- ggseg.formats::atlas_palette(whole)
+      for (part in parts) {
+        part_palette <- ggseg.formats::atlas_palette(part)
+        expect_identical(part_palette, palette[names(part_palette)])
+      }
     })
   })
 }
