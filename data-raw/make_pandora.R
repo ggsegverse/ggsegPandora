@@ -19,6 +19,7 @@ suppressPackageStartupMessages({
   library(ggseg.formats)
   library(ggseg.extra) # nolint: object_usage_linter. data-raw-only dependency.
 })
+# nolint start: object_usage_linter. ggseg.extra is a data-raw-only dependency.
 
 progressr::handlers("cli")
 progressr::handlers(global = TRUE)
@@ -79,7 +80,8 @@ make_lut <- function(method) {
     display = sub(
       "Fascile",
       "Fasciculus",
-      trimws(sub("\\s+(left|right)$", "", info$`Bundle Name`))
+      trimws(sub("\\s+(left|right)$", "", info$`Bundle Name`)),
+      fixed = TRUE
     ),
     hemi = hemi,
     R = 0L,
@@ -224,3 +226,4 @@ usethis::use_data(
   overwrite = TRUE,
   compress = "xz"
 )
+# nolint end

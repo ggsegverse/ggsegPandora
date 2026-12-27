@@ -28,8 +28,8 @@ for (nm in names(atlas_specs)) {
     it("uses the closed hemi vocabulary", {
       core <- ggseg.formats::atlas_core(atlas)
       expect_true(all(core$hemi %in% c("left", "right", "midline")))
-      expect_equal(core$hemi == "left", startsWith(core$label, "lh_"))
-      expect_equal(core$hemi == "right", startsWith(core$label, "rh_"))
+      expect_identical(core$hemi == "left", startsWith(core$label, "lh_"))
+      expect_identical(core$hemi == "right", startsWith(core$label, "rh_"))
     })
 
     it("gives every bundle a colour, shared across its hemispheres", {
@@ -38,7 +38,7 @@ for (nm in names(atlas_specs)) {
       expect_false(anyNA(palette))
       left <- palette[startsWith(names(palette), "lh_")]
       right <- palette[sub("^lh_", "rh_", names(left))]
-      expect_equal(unname(left), unname(right))
+      expect_identical(unname(left), unname(right))
     })
 
     it("draws every bundle in at least one view", {
