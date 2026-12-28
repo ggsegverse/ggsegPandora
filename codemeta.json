@@ -133,7 +133,7 @@
       "@type": "SoftwareApplication",
       "identifier": "ggseg.formats",
       "name": "ggseg.formats",
-      "version": ">= 0.0.4.9073",
+      "version": ">= 0.0.4.9075",
       "provider": {
         "@id": "https://cran.r-project.org",
         "@type": "Organization",
@@ -144,7 +144,7 @@
     },
     "SystemRequirements": null
   },
-  "fileSize": "2420.213KB",
+  "fileSize": "5392.49KB",
   "releaseNotes": "https://github.com/ggsegverse/ggsegPandora/blob/main/NEWS.md",
   "readme": "https://github.com/ggsegverse/ggsegPandora/blob/main/README.md",
   "contIntegration": "https://github.com/ggsegverse/ggsegPandora/actions/workflows/R-CMD-check.yaml",
