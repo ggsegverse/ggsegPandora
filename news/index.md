@@ -17,5 +17,10 @@
   [`pandora_tractseg_striatal()`](https://ggsegverse.github.io/ggsegPandora/reference/pandora_tractseg_striatal.md)
   and
   [`pandora_tractseg_commissural()`](https://ggsegverse.github.io/ggsegPandora/reference/pandora_tractseg_commissural.md).
+- Family atlases are rebuilt against ggseg.formats 0.0.4.9075, which
+  stops
+  [`atlas_region_keep()`](https://ggsegverse.github.io/ggseg.formats/reference/region_manipulation.html)
+  leaving the other families’ tracts behind as grey context. Hence the
+  raised floor.
 - Package scaffolded with
   [`ggseg.extra::setup_atlas_repo()`](https://ggsegverse.github.io/ggseg.extra/reference/setup_atlas_repo.html).
